@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket.IO Test</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>Socket.IO Gateway Test</h1>
+  <script>
+    const socket = io('http://localhost:5050');
+
+    socket.on('connect', () => {
+      console.log('Connected to Gateway with ID:', socket.id);
+
+      // Send a test message
+      socket.emit('chat-message', {
+        user: 'vishnu',
+        message: 'Hello from local HTML'
+      });
+    });
+
+    socket.on('chat-message', (msg) => {
+      console.log('Message received from server:', msg);
+    });
+
+    socket.on('disconnect', () => {
+      console.log('Disconnected from server');
+    });
+  </script>
+</body>
+</html>

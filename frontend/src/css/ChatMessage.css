@@ -1,0 +1,26 @@
+.chat-message {
+    display: flex;
+    margin: 8px 12px;
+  }
+  
+  .own-message {
+    justify-content: flex-end;
+  }
+  
+  .other-message {
+    justify-content: flex-start;
+  }
+  
+  .message-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+    line-height: 1.4;
+    background-color: #e1ffc7; /* light green for own messages */
+    color: #333;
+  }
+  
+  .other-message .message-bubble {
+    background-color: #f1f0f0; /* light gray for received messages */
+  }
